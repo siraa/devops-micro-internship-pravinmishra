@@ -30,7 +30,7 @@ Create and enter a dedicated directory for the ClusterIP Service lab.
 
 #### Screenshot 1 — Terminal showing that you are working inside `~/k8s-labs/services/clusterip`
 
-Add your screenshot here.
+![alt text](screenshots\sc1-T1-ass7-week12.png)
 
 ---
 
@@ -56,13 +56,13 @@ Create an NGINX Deployment with labels, readiness probes, and liveness probes th
 
 #### Screenshot 2 — Completed `00-nginx-deploy.yaml` manifest
 
-Add your screenshot here.
+![alt text](screenshots\sc1-T1-ass7-week12.png)
 
 ---
 
 #### Screenshot 3 — Output showing successful rollout and two ready NGINX Pods
 
-Add your screenshot here.
+![alt text](screenshots\sc3-T2-ass7-week12.png)
 
 ---
 
@@ -92,13 +92,13 @@ Create a stable internal Service that routes traffic to the NGINX Pods.
 
 #### Screenshot 4 — Completed `01-nginx-svc-clusterip.yaml` manifest
 
-Add your screenshot here.
+![alt text](screenshots\sc4-T3-ass7-week12.png)
 
 ---
 
 #### Screenshot 5 — Output showing the ClusterIP Service, endpoints, or EndpointSlices
 
-Add your screenshot here.
+![alt text](screenshots\sc5-T3-ass7-week12.png)
 
 ---
 
@@ -132,19 +132,19 @@ Create a client Pod and access the NGINX Service using DNS and its ClusterIP.
 
 #### Screenshot 6 — Output showing the `tester` Pod running
 
-Add your screenshot here.
+![alt text](screenshots\sc6-T4-ass7-week12.png)
 
 ---
 
 #### Screenshot 7 — Successful Service request using DNS name and ClusterIP
 
-Add your screenshot here.
+![alt text](screenshots\sc6-T4-ass7-week12.png)
 
 ---
 
 #### Screenshot 8 — Successful DNS lookup for the Service
 
-Add your screenshot here.
+![alt text](screenshots\sc6-T4-ass7-week12.png)
 
 ---
 
@@ -174,25 +174,25 @@ Break the Service selector, observe that usable endpoints disappear, and then re
 
 #### Screenshot 9 — `02-nginx-svc-selector-broken.yaml` showing the incorrect selector
 
-Add your screenshot here.
+![alt text](screenshots\sc9-T5-ass7-week12.png)
 
 ---
 
 #### Screenshot 10 — Empty endpoints or EndpointSlice output after applying the broken selector
 
-Add your screenshot here.
+![alt text](screenshots\sc9-T5-ass7-week12.png)
 
 ---
 
 #### Screenshot 11 — Failed request output from the `tester` Pod
 
-Add your screenshot here.
+![alt text](screenshots\sc11-T5-ass7-week12.png)
 
 ---
 
 #### Screenshot 12 — Restored endpoints and successful Service request
 
-Add your screenshot here.
+![alt text]( screenshots\sc12-ass7-week12.png)
 
 ---
 
@@ -200,15 +200,15 @@ Add your screenshot here.
 
 **1. Why did the Service endpoints become empty?**
 
-Add your answer here.
+The Service endpoints became empty because the Service selector did not match the labels of the NGINX Pods. Kubernetes could not find any matching Pods to route traffic to.
 
 **2. What caused the request from the client Pod to fail?**
 
-Add your answer here.
+The request failed because the Service had no valid endpoints. As a result, the Service had no backend Pods available to receive the traffic.
 
 **3. How did you restore connectivity to the NGINX Pods?**
 
-Add your answer here.
+I restored the original Service configuration with the correct selector, app: nginx. Kubernetes then updated the EndpointSlice with the healthy NGINX Pod IP addresses, and the client Pod successfully accessed the NGINX Service.
 
 ---
 
@@ -222,31 +222,31 @@ Observe how a new Pod that fails readiness is excluded from ready Service backen
 
 #### Screenshot 13 — Output showing the Deployment scaled to one ready Pod
 
-Add your screenshot here.
+![alt text](screenshots\sc13.1-T6-ass7-week12.png)
 
 ---
 
 #### Screenshot 14 — Completed `03-readiness-broken.yaml` patch file
 
-Add your screenshot here.
+![alt text](ìscreenshots\sc14.1-T6-ass7-week12.png)
 
 ---
 
 #### Screenshot 15 — Output showing the expected incomplete rollout or NotReady Pod
 
-Add your screenshot here.
+![alt text](screenshots\sc15-T6-ass7-week12.png)
 
 ---
 
 #### Screenshot 16 — EndpointSlice output showing the healthy Pod with `ready: true` and the new NotReady Pod with `ready: false`
 
-Add your screenshot here.
+![alt text](screenshots\sc15-T6-ass7-week12.png)
 
 ---
 
 #### Screenshot 17 — Service EndpointSlice output showing ready backends after restoring the Deployment
 
-Add your screenshot here.
+![alt text](screenshots\sc17-T6-ass7-week12.png)
 
 ---
 
@@ -254,15 +254,15 @@ Add your screenshot here.
 
 **1. Why was the new NotReady Pod excluded from ready Service backends?**
 
-Add your answer here.
+The new Pod was excluded because its readiness probe failed. Kubernetes therefore marked the Pod as NotReady and did not include it among the Service's ready endpoints.
 
 **2. What is the relationship between readiness probes and Service routing?**
 
-Add your answer here.
+Readiness probes determine whether a Pod is ready to receive traffic. Kubernetes uses this readiness status to manage the Service endpoints. Only ready Pods receive traffic through the Service.
 
 **3. Why does this behavior protect users from unhealthy application instances?**
 
-Add your answer here.
+This behavior prevents traffic from being sent to Pods that are not ready to serve requests. It helps avoid failed requests and ensures that users are routed only to healthy application instances.
 
 ---
 

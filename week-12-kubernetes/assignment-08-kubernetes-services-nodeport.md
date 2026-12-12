@@ -20,17 +20,17 @@ Create and enter a dedicated directory for the NodePort Service lab.
 
 #### Screenshot 1 — Terminal showing that you are working inside `~/k8s-labs/services/nodeport`
 
-Add your screenshot here.
+![alt text](screenshots\sc1-T1-ass8-week12.png)
 
 ### Notes
 
 **1. What is the difference between ClusterIP and NodePort?**
 
-Add your answer here.
+ClusterIP exposes a Service using an internal IP address that is accessible only from within the Kubernetes cluster by default. NodePort exposes the Service on a specific port on each Kubernetes node, allowing access from outside the cluster when the network configuration permits it.
 
 **2. What does a NodePort Service allow users to do?**
 
-Add your answer here.
+A NodePort Service allows users to access an application running inside Kubernetes through the IP address of a node and a specific port. It makes the application accessible from outside the cluster without requiring a LoadBalancer Service.
 
 ---
 
@@ -44,27 +44,27 @@ Create a healthy NGINX Deployment that can act as the backend for the NodePort S
 
 #### Screenshot 2 — Completed `00-nginx-deploy.yaml` manifest
 
-Add your screenshot here.
+![alt text](screenshots\sc17-T6-ass7-week12.png)
 
 ---
 
 #### Screenshot 3 — Output showing successful rollout and two ready NGINX Pods
 
-Add your screenshot here.
+![alt text](screenshots\sc3-T2-ass8-week12.png)
 
 ### Notes
 
 **1. Which label will the NodePort Service use to find the NGINX Pods?**
 
-Add your answer here.
+app: nginx
 
 **2. Why must the Pods be ready before they can receive Service traffic?**
 
-Add your answer here.
+Because Kubernetes only routes Service traffic to ready Pods. The readiness probe confirms that the application is able to handle requests.
 
 **3. What port does the NGINX container listen on?**
 
-Add your answer here.
+Port 80
 
 ---
 
@@ -78,31 +78,39 @@ Create a NodePort Service that exposes the NGINX application through a port on e
 
 #### Screenshot 4 — Completed `01-nginx-svc-nodeport.yaml` manifest
 
-Add your screenshot here.
+![alt text](screenshots\sc4-T3-ass8-week12.png)
 
 ---
 
 #### Screenshot 5 — Output showing the NodePort Service and its endpoints or EndpointSlices
 
-Add your screenshot here.
+![alt text](screenshots\sc5-T3-ass8-week12.png)
+![alt text](screenshots\sc5.1-T3-ass8-week12.png)
+![alt text](screenshots\sc5.2-T3-ass8-week12.png)
 
 ### Notes
 
 **1. What is the purpose of `type: NodePort`?**
 
-Add your answer here.
+The purpose of type: NodePort is to expose a Kubernetes Service on a specific port on every cluster node. This allows users to access the application from outside the cluster using a node's IP address and the assigned NodePort, provided network connectivity is available.
 
 **2. What is the difference between `port`, `targetPort`, and `nodePort`?**
 
-Add your answer here.
+port: The port exposed by the Kubernetes Service.
+
+targetPort: The port on the application container where traffic is forwarded.
+
+nodePort: The port opened on each Kubernetes node to allow external access to the Service.
+
+In this lab, the Service port is 80, the targetPort is 80, and Kubernetes automatically assigned NodePort 30212.
 
 **3. What NodePort was assigned or selected in your environment?**
 
-Add your answer here.
+Kubernetes automatically assigned NodePort 30212 to the nginx-svc-nodeport Service.
 
 **4. Why do Service endpoints need ready Pods?**
 
-Add your answer here.
+Service endpoints need ready Pods to ensure that traffic is sent only to healthy Pods capable of handling requests. Kubernetes uses readiness probes to determine whether a Pod is ready to receive traffic. If a Pod is not ready, it is excluded from the Service endpoints.
 
 ---
 
@@ -116,13 +124,13 @@ Find a reachable node IP and access the NodePort Service.
 
 #### Screenshot 6 — Output of `kubectl get nodes -o wide`
 
-Add your screenshot here.
+![alt text](screenshots\sc6-T4-ass8-week12.png)
 
 ---
 
 #### Screenshot 7 — Output showing the `tester` Pod running
 
-Add your screenshot here.
+![alt text](screenshots\sc7-T4-ass8-week12.png)
 
 ---
 
@@ -130,21 +138,33 @@ Add your screenshot here.
 
 If neither route is supported by your environment, include the failed request output and ready endpoint evidence, and explain the limitation in your Notes.
 
-Add your screenshot here.
+![alt text](screenshots\sc8.1-T4-ass8-week12 - Copie.png)
 
 ### Notes
 
 **1. Which node IP and NodePort did you test?**
 
-Add your answer here.
+I tested the NodePort Service using the Kubernetes node IP 172.19.0.2 and NodePort 30212.
 
 **2. Was your laptop able to reach the NodePort directly? Explain your result.**
 
-Add your answer here.
+No. My Ubuntu/WSL environment could not reach the NodePort directly. The connection timed out after 5 seconds. This happened because the Kind node runs inside a Docker container on a private network, and its internal IP was not directly accessible from my laptop environment.
+
+However, I successfully tested the NodePort from inside the Kubernetes cluster using a BusyBox tester Pod, which returned the NGINX welcome page.
 
 **3. Why can external NodePort access behave differently in Minikube, kind, Docker Desktop, and cloud clusters?**
 
-Add your answer here.
+External NodePort access depends on the networking configuration of each Kubernetes environment:
+
+Minikube: Access depends on the driver and network configuration; sometimes a tunnel or specific access method is required.
+
+Kind: Kubernetes nodes run as Docker containers, so their internal IPs and NodePorts may not be directly accessible from the host without port mapping.
+
+Docker Desktop: Kubernetes runs inside Docker Desktop's managed environment, which handles networking and port forwarding differently.
+
+Cloud clusters: Access depends on the cloud network configuration, firewall rules, security groups, routing, and whether the node has a reachable IP address.
+
+Therefore, NodePort does not guarantee that a Service is automatically reachable from every external machine.
 
 ---
 
@@ -160,33 +180,33 @@ Complete the Evidence and Notes below only if you attempted this optional task.
 
 #### Screenshot 9 — `02-nginx-svc-selector-broken.yaml` showing the incorrect selector
 
-Add your screenshot here.
+![alt text](screenshots\sc9-T5-ass8-week12 - Copie.png)
 
 ---
 
 #### Screenshot 10 — Empty endpoints or EndpointSlice output after applying the broken selector
 
-Add your screenshot here.
+![alt text](screenshots\sc10-T5-ass8-week12.png)
 
 ---
 
 #### Screenshot 11 — Restored endpoints or EndpointSlices after applying the original Service manifest
 
-Add your screenshot here.
+![alt text](screenshots\sc11-T5-ass8-week12.png)
 
 ### Notes
 
 **1. Why did the Service endpoints become empty?**
 
-Add your answer here.
+The Service endpoints became empty because the Service selector was changed to app=does-not-match, which did not match the labels of the NGINX Pods (app=nginx). As a result, Kubernetes could not find any matching Pods.
 
 **2. Why is NodePort only useful when matching ready Pods exist?**
 
-Add your answer here.
+NodePort exposes the Service through a port on the Kubernetes node, but it still needs matching Ready Pods to receive and handle incoming traffic. Without available endpoints, the Service has no backend to forward requests to.
 
 **3. How did you restore the backend connectivity?**
 
-Add your answer here.
+I restored backend connectivity by changing the Service selector back to app=nginx and applying the original Service configuration. Kubernetes updated the Service endpoints with the two Ready NGINX Pods. I then tested the NodePort again from the tester Pod and successfully received the NGINX welcome page.
 
 ---
 
@@ -200,27 +220,27 @@ Delete one NGINX Pod and observe its replacement while the Service continues rou
 
 #### Screenshot 12 — Output of the Pod deletion command
 
-Add your screenshot here.
+![alt text](screenshots\sc12-T6-ass8-week12.png)
 
 ---
 
 #### Screenshot 13 — Output showing the replacement Pod and two running, ready Pods
 
-Add your screenshot here.
+![alt text](screenshots\sc12-T6-ass8-week12.png)
 
 ### Notes
 
 **1. What happened after you deleted one Pod?**
 
-Add your answer here.
+After deleting one NGINX Pod, Kubernetes automatically created a replacement Pod. The new Pod became Running and Ready, while the other NGINX Pod continued running.
 
 **2. Which Kubernetes resource created the replacement Pod?**
 
-Add your answer here.
+The ReplicaSet created the replacement Pod to maintain the desired number of two replicas specified by the Deployment.
 
 **3. Why can the NodePort Service continue working during Pod churn?**
 
-Add your answer here.
+when Pods are deleted or replaced. It forwards traffic to the available and Ready Pods, allowing the application to remain accessible during Pod churn.
 
 ---
 
@@ -234,11 +254,11 @@ Share what you learned about NodePort Services, backend Pods, and network access
 
 #### Screenshot 14 — Published LinkedIn post about your NodePort Service lab
 
-Add your screenshot here.
+![alt text](screenshots\sc14-T7-link-ass8-week12.png)
 
 #### Linkedin post link
 
-Add your Linkdin post link.
+https://lnkd.in/p/dUZnB_ww
 
 ---
 
